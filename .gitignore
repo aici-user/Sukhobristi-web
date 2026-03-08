@@ -1,0 +1,8 @@
+*.pptx
+*.py
+*.xlsx
+temporary screenshots/
+__pycache__/
+*.tmp
+.DS_Store
+Thumbs.db
