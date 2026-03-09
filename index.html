@@ -538,12 +538,16 @@
         <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">Closed-circuit television surveillance at all entry and exit gates for round-the-clock safety of all residents.</p>
       </div>
 
-      <div class="feat-card bg-sp-dark p-8 group cursor-default transition-colors duration-300 hover:bg-sp-mid">
+      <div class="feat-card bg-sp-dark p-8 group cursor-pointer transition-colors duration-300 hover:bg-sp-mid relative" onclick="openAmpModal()" role="button" tabindex="0" aria-haspopup="dialog" onkeydown="if(event.key==='Enter'||event.key===' ')openAmpModal()">
         <div class="feat-icon mb-5">
           <svg class="w-5 h-5 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </div>
-        <h3 class="text-lg font-light text-white mb-2 tracking-tight">Amphitheatre & Recreation</h3>
+        <h3 class="text-lg font-light text-white mb-2 tracking-tight group-hover:text-sp-light transition-colors duration-200">Amphitheatre &amp; Recreation</h3>
         <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">Open-air amphitheatre, children's play areas, and recreational facilities designed for community engagement.</p>
+        <div class="absolute bottom-4 right-5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <span class="text-sp-blue text-xs label-sm">View Photos</span>
+          <svg class="w-3.5 h-3.5 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </div>
       </div>
 
       <div class="feat-card bg-sp-dark p-8 group cursor-default transition-colors duration-300 hover:bg-sp-mid">
@@ -1032,8 +1036,30 @@
   }
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeRoadModal();
+    if (e.key === 'Escape') { closeRoadModal(); closeAmpModal(); }
   });
+
+  // ─── Amphitheatre Modal ───────────────────────────────────────────
+  function openAmpModal() {
+    const modal = document.getElementById('ampModal');
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      modal.querySelector('.amp-modal-box').style.opacity = '1';
+      modal.querySelector('.amp-modal-box').style.transform = 'translateY(0) scale(1)';
+    }, 10);
+  }
+
+  function closeAmpModal() {
+    const modal = document.getElementById('ampModal');
+    const box   = modal.querySelector('.amp-modal-box');
+    box.style.opacity = '0';
+    box.style.transform = 'translateY(20px) scale(0.97)';
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 280);
+  }
 </script>
 
 <!-- ═══════════════════ ROAD NETWORK MODAL ═══════════════════ -->
@@ -1194,6 +1220,175 @@
           <p class="text-sp-grey text-sm font-light">Book a free site visit and walk through the campus roads yourself.</p>
         </div>
         <button onclick="closeRoadModal(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),200)"
+                class="shrink-0 btn-blue-shadow bg-sp-blue text-white label-sm px-7 py-3.5 hover:bg-sp-light active:scale-95 transition-all duration-200 flex items-center gap-2">
+          Book a Site Visit
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ AMPHITHEATRE MODAL ═══════════════════ -->
+<div id="ampModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+     style="background:rgba(5,5,12,0.88); backdrop-filter:blur(6px);"
+     onclick="if(event.target===this)closeAmpModal()">
+
+  <div class="amp-modal-box relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-sp-panel"
+       style="opacity:0; transform:translateY(20px) scale(0.97); transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1), transform 0.28s cubic-bezier(0.22,1,0.36,1);
+              box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);">
+
+    <!-- Header -->
+    <div class="sticky top-0 z-10 flex items-center justify-between px-8 py-5 border-b border-sp-line"
+         style="background:#191926;">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 flex items-center justify-center" style="background:rgba(0,114,206,0.15); border:1px solid rgba(0,114,206,0.3);">
+          <svg class="w-4 h-4 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <p class="label-sm text-sp-blue mb-0.5">World-Class Infrastructure</p>
+          <h2 class="text-xl font-light text-white tracking-tight">Amphitheatre &amp; Recreation</h2>
+        </div>
+      </div>
+      <button onclick="closeAmpModal()" aria-label="Close"
+              class="w-9 h-9 flex items-center justify-center text-sp-grey hover:text-white border border-sp-line hover:border-white/30
+                     focus-visible:outline-2 focus-visible:outline-sp-blue transition-colors duration-200">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Intro strip -->
+    <div class="px-8 py-6 border-b border-sp-line" style="background:linear-gradient(135deg,rgba(0,114,206,0.07) 0%,transparent 60%);">
+      <p class="text-white font-light text-base" style="line-height:1.85; max-width:680px;">
+        The open-air <strong class="text-sp-light font-normal">Amphitheatre at Shukhobrishti</strong> is a landmark community space — architecturally designed, meticulously maintained, and built to international standards. From cultural events to evening performances, it brings residents together in a vibrant, world-class outdoor auditorium.
+      </p>
+      <div class="flex flex-wrap gap-6 mt-5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">World-Class Auditorium Design</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">Reliable Upkeep &amp; Maintenance</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">Excellent Condition Year-Round</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">Community Events &amp; Performances</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo grid -->
+    <div class="p-8">
+      <p class="label-sm text-sp-grey mb-6">AMPHITHEATRE &amp; RECREATION GALLERY</p>
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <!-- Amphitheatre 1 — real photo (hero, full-width) -->
+        <div class="md:col-span-2 overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:340px;">
+            <img src="brand_assets/ampitheatre1.jpg" alt="Shukhobrishti Open-Air Amphitheatre" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 50%);"></div>
+            <div class="absolute inset-0 opacity-15" style="background:#0072CE; mix-blend-mode:multiply;"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 01</span>
+            </div>
+            <div class="absolute bottom-5 left-6">
+              <p class="text-white text-xl font-light tracking-tight mb-1">Open-Air Amphitheatre</p>
+              <p class="text-sp-light text-sm font-light">Shukhobrishti Township, Rajarhat, Kolkata</p>
+            </div>
+          </div>
+          <div class="px-6 py-5" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-2 tracking-tight">Architecturally Designed Outdoor Auditorium</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              The sweeping stepped seating bowl and curved stage structure of the Shukhobrishti amphitheatre reflect international design standards. Built with durable, weather-resistant materials and maintained by the dedicated Shapoorji Pallonji facilities team, this landmark stays in excellent condition throughout every season — ready to host cultural programmes, festivals, and community gatherings for thousands of residents.
+            </p>
+          </div>
+        </div>
+
+        <!-- Children's Play Area (placeholder) -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:230px;">
+            <img src="https://placehold.co/800x460/0C1828/1a2f4a?text=Children's+Play+Areas" alt="Children's Play Area" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%);"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 02</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Dedicated Children's Play Zones</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              Multiple age-appropriate play areas are embedded within the landscaped open spaces of the campus. Equipment is regularly inspected and maintained to international safety standards, offering a safe and joyful environment for younger residents.
+            </p>
+          </div>
+        </div>
+
+        <!-- Community Recreation (placeholder) -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:230px;">
+            <img src="https://placehold.co/800x460/080C14/101C2C?text=Community+Recreation+Spaces" alt="Community Recreation" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%);"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 03</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Community Recreation &amp; Open Lawns</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              Expansive open lawns and multi-use recreation courts encourage residents to step out, socialise, and stay active. Professional groundskeeping ensures lush, well-maintained green surfaces that look pristine year-round.
+            </p>
+          </div>
+        </div>
+
+        <!-- Evening Events (placeholder) -->
+        <div class="md:col-span-2 overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:200px;">
+            <img src="https://placehold.co/1200x400/06080F/0E1420?text=Cultural+Events+%26+Festivals" alt="Cultural Events" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 55%);"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 04</span>
+            </div>
+          </div>
+          <div class="px-6 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Cultural Events &amp; Community Festivals</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              The amphitheatre regularly hosts Durga Puja celebrations, music performances, annual day events, and seasonal festivals — fostering a strong sense of community among the 20,000+ residents of Shukhobrishti. The stage, seating, and acoustics are maintained at concert-ready standards throughout the year.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature highlights -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px mt-8" style="background:rgba(255,255,255,0.07);">
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">1<span class="text-sp-blue">+</span></p>
+          <p class="label-sm text-sp-grey">Open-air amphitheatre</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">500<span class="text-sp-blue">+</span></p>
+          <p class="label-sm text-sp-grey">Seating capacity</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">365</p>
+          <p class="label-sm text-sp-grey">Days of excellent upkeep</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">∞</p>
+          <p class="label-sm text-sp-grey">Community memories created</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between px-6 py-5"
+           style="background:linear-gradient(135deg,rgba(0,114,206,0.12),rgba(0,114,206,0.04)); border:1px solid rgba(0,114,206,0.2);">
+        <div>
+          <p class="text-white font-light text-base mb-0.5">See the amphitheatre in person</p>
+          <p class="text-sp-grey text-sm font-light">Book a free site visit and experience life at Shukhobrishti first-hand.</p>
+        </div>
+        <button onclick="closeAmpModal(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),200)"
                 class="shrink-0 btn-blue-shadow bg-sp-blue text-white label-sm px-7 py-3.5 hover:bg-sp-light active:scale-95 transition-all duration-200 flex items-center gap-2">
           Book a Site Visit
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
