@@ -782,50 +782,75 @@
     <!-- Right form -->
     <div class="bg-sp-panel card-surface p-8 md:p-10">
       <h3 class="text-2xl font-light text-white mb-8 tracking-tight">Book a Free Site Visit</h3>
-      <form class="space-y-5" onsubmit="handleSubmit(event)">
+      <form id="siteVisitForm" class="space-y-5" onsubmit="handleSubmit(event)">
+        <!-- Formsubmit hidden config -->
+        <input type="hidden" name="_subject" value="New Site Visit Booking — Shukhobrishti">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="">
+
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="label-sm text-sp-grey block mb-2">First Name *</label>
-            <input type="text" placeholder="Your name" required
+            <label class="label-sm text-sp-grey block mb-2">Full Name *</label>
+            <input type="text" name="Full Name" placeholder="Your name" required
                    class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light placeholder-sp-grey/40
-                          focus:outline-none focus:border-sp-blue/50 transition-all duration-200" />
+                          focus:outline-none focus:border-sp-blue/50 transition-colors duration-200" />
           </div>
           <div>
             <label class="label-sm text-sp-grey block mb-2">Mobile *</label>
-            <input type="tel" placeholder="+91 XXXXX XXXXX" required
+            <input type="tel" name="Mobile" placeholder="+91 XXXXX XXXXX" required
                    class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light placeholder-sp-grey/40
-                          focus:outline-none focus:border-sp-blue/50 transition-all duration-200" />
+                          focus:outline-none focus:border-sp-blue/50 transition-colors duration-200" />
           </div>
         </div>
         <div>
           <label class="label-sm text-sp-grey block mb-2">Email Address</label>
-          <input type="email" placeholder="you@email.com"
+          <input type="email" name="Email" placeholder="you@email.com"
                  class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light placeholder-sp-grey/40
-                        focus:outline-none focus:border-sp-blue/50 transition-all duration-200" />
+                        focus:outline-none focus:border-sp-blue/50 transition-colors duration-200" />
         </div>
-        <div>
-          <label class="label-sm text-sp-grey block mb-2">Preferred Configuration</label>
-          <select class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light
-                         focus:outline-none focus:border-sp-blue/50 transition-all duration-200 appearance-none">
-            <option value="">Select configuration</option>
-            <option>1 BHK Apartment</option>
-            <option>3 BHK Apartment</option>
-            <option>General Enquiry / Resale</option>
-          </select>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="label-sm text-sp-grey block mb-2">Preferred Configuration</label>
+            <select name="Configuration" class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light
+                           focus:outline-none focus:border-sp-blue/50 transition-colors duration-200 appearance-none">
+              <option value="">Select type</option>
+              <option>1 BHK Apartment</option>
+              <option>3 BHK Apartment</option>
+              <option>General Enquiry / Resale</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-sm text-sp-grey block mb-2">Preferred Visit Date</label>
+            <input type="date" name="Preferred Visit Date"
+                   class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light
+                          focus:outline-none focus:border-sp-blue/50 transition-colors duration-200
+                          [color-scheme:dark]" />
+          </div>
         </div>
         <div>
           <label class="label-sm text-sp-grey block mb-2">Message (Optional)</label>
-          <textarea rows="3" placeholder="Any specific requirements or questions…"
+          <textarea name="Message" rows="3" placeholder="Any specific requirements or questions…"
                     class="w-full bg-sp-dark border border-sp-line text-white text-sm px-4 py-3.5 font-light placeholder-sp-grey/40 resize-none
-                           focus:outline-none focus:border-sp-blue/50 transition-all duration-200"></textarea>
+                           focus:outline-none focus:border-sp-blue/50 transition-colors duration-200"></textarea>
         </div>
         <button id="submitBtn" type="submit"
                 class="w-full btn-blue-shadow bg-sp-blue text-white label-sm py-4
                        hover:bg-sp-light active:scale-95 focus-visible:outline-2 focus-visible:outline-sp-blue
                        transition-all duration-200 flex items-center justify-center gap-2">
-          Send Enquiry
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <span id="submitBtnText">Book Site Visit</span>
+          <svg id="submitArrow" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <svg id="submitSpinner" class="w-4 h-4 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/>
+          </svg>
         </button>
+        <div id="formSuccess" class="hidden text-center py-3 px-4 bg-green-900/30 border border-green-700/40 text-green-400 text-sm font-light">
+          ✓ &nbsp;Thank you! Our team will contact you within 24 hours to confirm your visit.
+        </div>
+        <div id="formError" class="hidden text-center py-3 px-4 bg-red-900/30 border border-red-700/40 text-red-400 text-sm font-light">
+          Something went wrong. Please call us directly at +91 70440 47462.
+        </div>
         <p class="label-sm text-sp-grey/50 text-center">We respect your privacy. No spam, ever.</p>
       </form>
     </div>
@@ -908,13 +933,49 @@
   });
   function closeMobile() { mobileMenu.style.transform = 'translateX(100%)'; }
 
-  // Form submit
-  function handleSubmit(e) {
+  // Form submit — sends email to samardnk@gmail.com via Formsubmit.co
+  async function handleSubmit(e) {
     e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    btn.innerHTML = '✓ &nbsp;Enquiry Sent! Our team will call you shortly.';
-    btn.style.background = '#1a6640';
+    const btn       = document.getElementById('submitBtn');
+    const btnText   = document.getElementById('submitBtnText');
+    const spinner   = document.getElementById('submitSpinner');
+    const arrow     = document.getElementById('submitArrow');
+    const success   = document.getElementById('formSuccess');
+    const error     = document.getElementById('formError');
+    const form      = document.getElementById('siteVisitForm');
+
+    // Loading state
     btn.disabled = true;
+    btnText.textContent = 'Sending…';
+    spinner.classList.remove('hidden');
+    arrow.classList.add('hidden');
+    success.classList.add('hidden');
+    error.classList.add('hidden');
+
+    try {
+      const data = new FormData(form);
+      const res  = await fetch('https://formsubmit.co/ajax/samardnk@gmail.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: data
+      });
+      const json = await res.json();
+
+      if (json.success === 'true' || json.success === true) {
+        success.classList.remove('hidden');
+        btnText.textContent = '✓ Booking Confirmed';
+        btn.style.background = '#1a6640';
+        form.querySelectorAll('input, select, textarea').forEach(el => { el.disabled = true; });
+      } else {
+        throw new Error('Formsubmit rejected');
+      }
+    } catch (err) {
+      error.classList.remove('hidden');
+      btn.disabled = false;
+      btnText.textContent = 'Book Site Visit';
+      spinner.classList.add('hidden');
+      arrow.classList.remove('hidden');
+    }
   }
 
   // Filter tabs
