@@ -501,12 +501,17 @@
     </div>
 
     <div class="grid md:grid-cols-3 gap-px bg-sp-line">
-      <div class="feat-card bg-sp-dark p-8 group cursor-default transition-colors duration-300 hover:bg-sp-mid">
+      <div class="feat-card bg-sp-dark p-8 group cursor-pointer transition-colors duration-300 hover:bg-sp-mid relative" onclick="openRoadModal()" role="button" tabindex="0" aria-haspopup="dialog" onkeydown="if(event.key==='Enter'||event.key===' ')openRoadModal()">
         <div class="feat-icon mb-5">
           <svg class="w-5 h-5 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
         </div>
-        <h3 class="text-lg font-light text-white mb-2 tracking-tight">Well-Defined Road Network</h3>
+        <h3 class="text-lg font-light text-white mb-2 tracking-tight group-hover:text-sp-light transition-colors duration-200">Well-Defined Road Network</h3>
         <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">Planned internal roads with covered and open parking for cars and two-wheelers throughout the campus.</p>
+        <!-- Click indicator -->
+        <div class="absolute bottom-4 right-5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <span class="text-sp-blue text-xs label-sm">View Photos</span>
+          <svg class="w-3.5 h-3.5 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </div>
       </div>
 
       <div class="feat-card bg-sp-dark p-8 group cursor-default transition-colors duration-300 hover:bg-sp-mid">
@@ -1003,6 +1008,200 @@
     el.style.transition = 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)';
     observer.observe(el);
   });
+
+  // ─── Road Network Modal ───────────────────────────────────────────
+  function openRoadModal() {
+    const modal = document.getElementById('roadModal');
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      modal.querySelector('.road-modal-box').style.opacity = '1';
+      modal.querySelector('.road-modal-box').style.transform = 'translateY(0) scale(1)';
+    }, 10);
+  }
+
+  function closeRoadModal() {
+    const modal = document.getElementById('roadModal');
+    const box   = modal.querySelector('.road-modal-box');
+    box.style.opacity = '0';
+    box.style.transform = 'translateY(20px) scale(0.97)';
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 280);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeRoadModal();
+  });
 </script>
+
+<!-- ═══════════════════ ROAD NETWORK MODAL ═══════════════════ -->
+<div id="roadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
+     style="background:rgba(5,5,12,0.88); backdrop-filter:blur(6px);"
+     onclick="if(event.target===this)closeRoadModal()">
+
+  <div class="road-modal-box relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-sp-panel"
+       style="opacity:0; transform:translateY(20px) scale(0.97); transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1), transform 0.28s cubic-bezier(0.22,1,0.36,1);
+              box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);">
+
+    <!-- Modal Header -->
+    <div class="sticky top-0 z-10 flex items-center justify-between px-8 py-5 border-b border-sp-line"
+         style="background:#191926;">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 flex items-center justify-center" style="background:rgba(0,114,206,0.15); border:1px solid rgba(0,114,206,0.3);">
+          <svg class="w-4 h-4 text-sp-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        </div>
+        <div>
+          <p class="label-sm text-sp-blue mb-0.5">World-Class Infrastructure</p>
+          <h2 class="text-xl font-light text-white tracking-tight">Well-Defined Road Network</h2>
+        </div>
+      </div>
+      <button onclick="closeRoadModal()" aria-label="Close"
+              class="w-9 h-9 flex items-center justify-center text-sp-grey hover:text-white border border-sp-line hover:border-white/30
+                     focus-visible:outline-2 focus-visible:outline-sp-blue transition-colors duration-200">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Intro strip -->
+    <div class="px-8 py-6 border-b border-sp-line" style="background:linear-gradient(135deg,rgba(0,114,206,0.07) 0%,transparent 60%);">
+      <p class="text-white font-light text-base" style="line-height:1.85; max-width:680px;">
+        Shukhobrishti features a <strong class="text-sp-light font-normal">meticulously planned internal road network</strong> spanning across the entire 150-acre township.
+        Wide, well-lit roads, demarcated pedestrian paths, and dedicated parking zones ensure smooth, safe movement for every resident — every single day.
+      </p>
+      <div class="flex flex-wrap gap-6 mt-5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">World-Class Surfaces</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">Reliable Maintenance</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">Excellent Conditions Year-Round</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sp-blue"></span>
+          <span class="label-sm text-sp-grey">24 × 7 Street Lighting</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main photo grid -->
+    <div class="p-8">
+      <p class="label-sm text-sp-grey mb-6">ROAD &amp; INFRASTRUCTURE GALLERY</p>
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <!-- Road 1 -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:260px;">
+            <img src="road1.jpg" alt="Shukhobrishti Internal Road — Tree-lined boulevard" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+            <div class="absolute inset-0 opacity-15" style="background:#0072CE; mix-blend-mode:multiply;"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 01</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Tree-Lined Boulevard</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              Wide, paved internal roads flanked by mature trees and manicured hedgerows. Smooth asphalt surfaces maintained to the highest township standards ensure a pleasant driving and walking experience throughout the year.
+            </p>
+          </div>
+        </div>
+
+        <!-- Road 2 -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:260px;">
+            <img src="road2.jpeg" alt="Shukhobrishti Internal Road — Residential access road" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+            <div class="absolute inset-0 opacity-15" style="background:#0072CE; mix-blend-mode:multiply;"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 02</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Residential Access Roads</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              Dedicated access roads connecting every residential block with abundant greenery on both sides. Traffic-calmed design ensures pedestrian safety while providing ample parking for cars and two-wheelers close to every home.
+            </p>
+          </div>
+        </div>
+
+        <!-- Additional – Wide road overview (placeholder) -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:220px;">
+            <img src="https://placehold.co/800x440/0C1828/1a2f4a?text=Road+Network+Overview" alt="Road Network Overview" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 03</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">Township Road Master Plan</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              A comprehensive internal road grid spans the full 150-acre campus, connecting all 8,500+ homes, amenity blocks, shopping arcade, school, and health centre with zero dead-ends — designed for intuitive navigation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Additional – Night lighting -->
+        <div class="overflow-hidden" style="border:1px solid rgba(255,255,255,0.07);">
+          <div class="relative overflow-hidden" style="height:220px;">
+            <img src="https://placehold.co/800x440/080C14/101820?text=24×7+Street+Lighting" alt="24x7 Street Lighting" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+            <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(0,0,0,0.65) 0%,transparent 55%);"></div>
+            <div class="absolute top-3 left-3">
+              <span class="label-sm text-white px-2.5 py-1" style="background:rgba(0,114,206,0.75); backdrop-filter:blur(4px);">Photo 04</span>
+            </div>
+          </div>
+          <div class="px-5 py-4" style="background:#13131E;">
+            <h4 class="text-white font-light text-base mb-1.5 tracking-tight">24 × 7 Street Lighting</h4>
+            <p class="text-sp-grey text-sm font-light" style="line-height:1.8;">
+              Energy-efficient LED street lights illuminate every road and pathway after dusk. Underground power distribution means no overhead cables — keeping the streetscape clean, safe, and storm-proof throughout the year.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature highlights row -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px mt-8" style="background:rgba(255,255,255,0.07);">
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">150<span class="text-sp-blue">+</span></p>
+          <p class="label-sm text-sp-grey">Acres of planned township</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">6<span class="text-sp-blue">m+</span></p>
+          <p class="label-sm text-sp-grey">Wide internal road carriageway</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">24<span class="text-sp-blue">/7</span></p>
+          <p class="label-sm text-sp-grey">Illuminated road network</p>
+        </div>
+        <div class="px-5 py-5 text-center" style="background:#0C0C14;">
+          <p class="text-3xl font-extralight text-sp-light mb-1">∞</p>
+          <p class="label-sm text-sp-grey">Maintained by SP team</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-between px-6 py-5"
+           style="background:linear-gradient(135deg,rgba(0,114,206,0.12),rgba(0,114,206,0.04)); border:1px solid rgba(0,114,206,0.2);">
+        <div>
+          <p class="text-white font-light text-base mb-0.5">Experience it in person</p>
+          <p class="text-sp-grey text-sm font-light">Book a free site visit and walk through the campus roads yourself.</p>
+        </div>
+        <button onclick="closeRoadModal(); setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),200)"
+                class="shrink-0 btn-blue-shadow bg-sp-blue text-white label-sm px-7 py-3.5 hover:bg-sp-light active:scale-95 transition-all duration-200 flex items-center gap-2">
+          Book a Site Visit
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
